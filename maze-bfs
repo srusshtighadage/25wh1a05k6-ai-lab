@@ -1,11 +1,7 @@
-
 from collections import deque
-
-# 5x5 grid
 ROWS = 5
 COLS = 5
 
-# Blocked positions
 blocked = {
     (0, 2), (1, 2), (1, 4), (2, 0),
     (3, 0), (3, 1), (3, 2), (3, 4)
@@ -18,7 +14,7 @@ def bfs(start, goal):
     queue = deque([(start, [start])])
     visited = {start}
 
-    # Possible movements: Up, Down, Left, Right
+    
     directions = [
         (-1, 0),
         (1, 0),
@@ -50,8 +46,6 @@ def bfs(start, goal):
 
     return None
 
-
-# Find shortest path
 path = bfs(start, goal)
 
 if path:
