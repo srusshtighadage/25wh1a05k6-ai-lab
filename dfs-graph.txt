@@ -1,0 +1,37 @@
+network = {
+    'A': ['B', 'C'],
+    'B': ['D'],
+    'C': [],
+    'D': []
+}
+
+points = {
+    'A': 2,
+    'B': 5,
+    'C': 3,
+    'D': 10
+}
+
+pending = ['A']
+explored = []
+score = 0
+
+while len(pending) > 0:
+
+    current = pending.pop()
+
+    if current not in explored:
+
+        explored.append(current)
+        score += points[current]
+
+        print("Current location:", current)
+        print("Points gained:", points[current])
+        print("Score so far:", score)
+
+        for place in network[current]:
+            if place not in explored:
+                pending.append(place)
+
+print("\nLocations visited:", explored)
+print("Total points collected:", score)
